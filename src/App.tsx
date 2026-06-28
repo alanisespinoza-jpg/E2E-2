@@ -3,6 +3,7 @@ import Register from './features/Register/Register';
 import Login from './features/Login/Login';
 import Passenger from './features/Passenger/Passenger';
 import Driver from './features/Driver/Driver';
+import TripDetailDriver from './features/TripDetailDriver/TripDetailDriver';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/passenger" element={<Passenger />} />
         <Route path="/driver" element={<Driver />} />
+        <Route path="/driver/trip/:id" element={<TripDetailDriver />} />
       </Routes>
     </BrowserRouter>
   );
