@@ -1,0 +1,21 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Register from './features/Register/Register';
+import Login from './features/Login/Login';
+import Passenger from './features/Passenger/Passenger';
+import Driver from './features/Driver/Driver';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/passenger" element={<Passenger />} />
+        <Route path="/driver" element={<Driver />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
