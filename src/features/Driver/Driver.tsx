@@ -31,7 +31,11 @@ const fetchData = async () => {
     }
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    fetchData();
+    const interval = setInterval(fetchData, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleAccept = async (tripId: number) => {
     setAcceptingId(tripId);

@@ -19,11 +19,27 @@ export default function TripDetailPassenger() {
 
   useEffect(() => {
     let cancelled = false;
+    let interval: ReturnType<typeof setInterval> | null = null;
+
+    const poll = async () => {
+      try {
+        const { data } = await api.get<Trip>(`/trips/${id}`);
+        if (!cancelled) {
+          setTrip(data);
+          if (data.status === 'COMPLETED') clearInterval(interval!);
+        }
+      } catch {}
+    };
 
     const fetchTrip = async () => {
       try {
         const { data } = await api.get<Trip>(`/trips/${id}`);
-        if (!cancelled) setTrip(data);
+        if (!cancelled) {
+          setTrip(data);
+          if (data.status !== 'COMPLETED') {
+            interval = setInterval(poll, 4000);
+          }
+        }
       } catch {
         if (!cancelled) navigate('/passenger');
       } finally {
@@ -33,21 +49,9 @@ export default function TripDetailPassenger() {
 
     fetchTrip();
 
-    const interval = setInterval(async () => {
-      try {
-        const { data } = await api.get<Trip>(`/trips/${id}`);
-        if (!cancelled) {
-          setTrip(data);
-          if (data.status === 'COMPLETED') clearInterval(interval);
-        }
-      } catch {
-        // ignorar errores de polling
-      }
-    }, 4000);
-
     return () => {
       cancelled = true;
-      clearInterval(interval);
+      if (interval) clearInterval(interval);
     };
   }, [id]);
 
